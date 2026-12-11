@@ -1,0 +1,653 @@
+import 'package:flutter/material.dart';
+
+import 'creator_login_page.dart';
+
+class CreatorSignupPage extends StatefulWidget {
+  const CreatorSignupPage({super.key});
+
+  @override
+  State<CreatorSignupPage> createState() => _CreatorSignupPageState();
+}
+
+class _CreatorSignupPageState extends State<CreatorSignupPage> {
+  final formKey = GlobalKey<FormState>();
+
+  final nameController = TextEditingController();
+  final usernameController = TextEditingController();
+  final emailController = TextEditingController();
+  final phoneController = TextEditingController();
+  final passwordController = TextEditingController();
+  final confirmPasswordController = TextEditingController();
+  final socialUsernameController = TextEditingController();
+
+  bool hidePassword = true;
+  bool hideConfirmPassword = true;
+  bool agreeTerms = false;
+
+  String? selectedPlatform;
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    usernameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    socialUsernameController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF5F0E6),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(22),
+            child: Form(
+              key: formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Header
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      IconButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                        icon: const Icon(
+                          Icons.arrow_back,
+                          size: 28,
+                          color: Color(0xFF142D2B),
+                        ),
+                      ),
+
+                      const Text(
+                        'Creator Registration',
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF142D2B),
+                        ),
+                      ),
+
+                      Image.asset(
+                        'assets/images/cn_logo.png',
+                        width: 42,
+                        height: 42,
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 35),
+
+                  // Gold Line
+                  Container(
+                    width: 45,
+                    height: 5,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFD6A85F),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+
+                  const SizedBox(height: 15),
+
+                  // Heading
+                  const Text(
+                    'Create Your\nCreator Account',
+                    style: TextStyle(
+                      fontSize: 38,
+                      fontWeight: FontWeight.bold,
+                      fontFamily: 'Georgia',
+                      color: Color(0xFF142D2B),
+                    ),
+                  ),
+
+                  const SizedBox(height: 12),
+
+                  const Text(
+                    'Join our creative community, discover campaigns, and collaborate with brands across Nepal.',
+                    style: TextStyle(
+                      fontSize: 17,
+                      height: 1.5,
+                      color: Color(0xFF526B68),
+                    ),
+                  ),
+
+                  const SizedBox(height: 30),
+
+                  // Full Name
+                  const Text(
+                    'Full Name',
+                    style: TextStyle(fontSize: 16, color: Color(0xFF142D2B)),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  TextFormField(
+                    controller: nameController,
+                    decoration: InputDecoration(
+                      hintText: 'Enter your full name',
+                      filled: true,
+                      fillColor: const Color(0xFFFFFBFC),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 18,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        borderSide: const BorderSide(color: Color(0xFFD0C9C0)),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        borderSide: const BorderSide(color: Color(0xFFD0C9C0)),
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter your full name';
+                      }
+                      return null;
+                    },
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  // Username
+                  const Text(
+                    'Username',
+                    style: TextStyle(fontSize: 16, color: Color(0xFF142D2B)),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  TextFormField(
+                    controller: usernameController,
+                    decoration: InputDecoration(
+                      hintText: 'Choose a unique username',
+                      filled: true,
+                      fillColor: const Color(0xFFFFFBFC),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 18,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        borderSide: const BorderSide(color: Color(0xFFD0C9C0)),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        borderSide: const BorderSide(color: Color(0xFFD0C9C0)),
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please choose a username';
+                      }
+                      return null;
+                    },
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  // Email Address
+                  const Text(
+                    'Email Address',
+                    style: TextStyle(fontSize: 16, color: Color(0xFF142D2B)),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  TextFormField(
+                    controller: emailController,
+                    keyboardType: TextInputType.emailAddress,
+                    decoration: InputDecoration(
+                      hintText: 'Enter your email address',
+                      filled: true,
+                      fillColor: const Color(0xFFFFFBFC),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 18,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        borderSide: const BorderSide(color: Color(0xFFD0C9C0)),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        borderSide: const BorderSide(color: Color(0xFFD0C9C0)),
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter your email address';
+                      }
+
+                      if (!value.contains('@') || !value.contains('.')) {
+                        return 'Please enter a valid email address';
+                      }
+
+                      return null;
+                    },
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  // Phone Number
+                  const Text(
+                    'Phone Number',
+                    style: TextStyle(fontSize: 16, color: Color(0xFF142D2B)),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  TextFormField(
+                    controller: phoneController,
+                    keyboardType: TextInputType.phone,
+                    decoration: InputDecoration(
+                      hintText: 'Enter your phone number',
+                      filled: true,
+                      fillColor: const Color(0xFFFFFBFC),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 18,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        borderSide: const BorderSide(color: Color(0xFFD0C9C0)),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        borderSide: const BorderSide(color: Color(0xFFD0C9C0)),
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter your phone number';
+                      }
+
+                      if (value.length < 10) {
+                        return 'Please enter a valid phone number';
+                      }
+
+                      return null;
+                    },
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  // Password
+                  const Text(
+                    'Password',
+                    style: TextStyle(fontSize: 16, color: Color(0xFF142D2B)),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  TextFormField(
+                    controller: passwordController,
+                    obscureText: hidePassword,
+                    decoration: InputDecoration(
+                      hintText: 'Create a password',
+                      filled: true,
+                      fillColor: const Color(0xFFFFFBFC),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 18,
+                      ),
+                      suffixIcon: IconButton(
+                        onPressed: () {
+                          setState(() {
+                            hidePassword = !hidePassword;
+                          });
+                        },
+                        icon: Icon(
+                          hidePassword
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
+                          color: const Color(0xFF526B68),
+                        ),
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        borderSide: const BorderSide(color: Color(0xFFD0C9C0)),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        borderSide: const BorderSide(color: Color(0xFFD0C9C0)),
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please create a password';
+                      }
+
+                      if (value.length < 8 ||
+                          !RegExp(r'[A-Z]').hasMatch(value) ||
+                          !RegExp(r'[a-z]').hasMatch(value) ||
+                          !RegExp(r'[0-9]').hasMatch(value) ||
+                          !RegExp(r'[!@#$%^&*(),.?":{}|<>_\-+=\[\]\\\/;]')
+                              .hasMatch(value)) {
+                        return 'Use a stronger password';
+                      }
+
+                      return null;
+                    },
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  // Confirm Password
+                  const Text(
+                    'Confirm Password',
+                    style: TextStyle(fontSize: 16, color: Color(0xFF142D2B)),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  TextFormField(
+                    controller: confirmPasswordController,
+                    obscureText: hideConfirmPassword,
+                    decoration: InputDecoration(
+                      hintText: 'Re-enter your password',
+                      filled: true,
+                      fillColor: const Color(0xFFFFFBFC),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 18,
+                      ),
+                      suffixIcon: IconButton(
+                        onPressed: () {
+                          setState(() {
+                            hideConfirmPassword = !hideConfirmPassword;
+                          });
+                        },
+                        icon: Icon(
+                          hideConfirmPassword
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
+                          color: const Color(0xFF526B68),
+                        ),
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        borderSide: const BorderSide(color: Color(0xFFD0C9C0)),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        borderSide: const BorderSide(color: Color(0xFFD0C9C0)),
+                      ),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please confirm your password';
+                      }
+
+                      if (value != passwordController.text) {
+                        return 'Passwords do not match';
+                      }
+
+                      return null;
+                    },
+                  ),
+
+                  const SizedBox(height: 22),
+
+                  const Divider(color: Color(0xFFD0C9C0)),
+
+                  const SizedBox(height: 10),
+
+                  // Optional Social Media Details
+                  const Text(
+                    'Optional Social Media Details',
+                    style: TextStyle(fontSize: 17, color: Color(0xFF526B68)),
+                  ),
+
+                  const SizedBox(height: 22),
+
+                  // Primary Social Media Platform
+                  const Text(
+                    'Primary Social Media Platform',
+                    style: TextStyle(fontSize: 16, color: Color(0xFF142D2B)),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  DropdownButtonFormField<String>(
+                    value: selectedPlatform,
+                    decoration: InputDecoration(
+                      hintText: 'Select a platform',
+                      filled: true,
+                      fillColor: const Color(0xFFFFFBFC),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 18,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        borderSide: const BorderSide(color: Color(0xFFD0C9C0)),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        borderSide: const BorderSide(color: Color(0xFFD0C9C0)),
+                      ),
+                    ),
+                    items: const [
+                      DropdownMenuItem(
+                        value: 'Instagram',
+                        child: Text('Instagram'),
+                      ),
+                      DropdownMenuItem(value: 'TikTok', child: Text('TikTok')),
+                      DropdownMenuItem(
+                        value: 'YouTube',
+                        child: Text('YouTube'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'Facebook',
+                        child: Text('Facebook'),
+                      ),
+                    ],
+                    onChanged: (value) {
+                      setState(() {
+                        selectedPlatform = value;
+                      });
+                    },
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  // Social Media Username
+                  const Text(
+                    'Social Media Username',
+                    style: TextStyle(fontSize: 16, color: Color(0xFF142D2B)),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  TextFormField(
+                    controller: socialUsernameController,
+                    decoration: InputDecoration(
+                      hintText: 'Enter your social media username',
+                      filled: true,
+                      fillColor: const Color(0xFFFFFBFC),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 18,
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        borderSide: const BorderSide(color: Color(0xFFD0C9C0)),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(22),
+                        borderSide: const BorderSide(color: Color(0xFFD0C9C0)),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  // Terms and Conditions
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Checkbox(
+                        value: agreeTerms,
+                        activeColor: const Color(0xFF142D2B),
+                        onChanged: (value) {
+                          setState(() {
+                            agreeTerms = value!;
+                          });
+                        },
+                      ),
+
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 10),
+                          child: Wrap(
+                            children: [
+                              const Text(
+                                'I agree to the ',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Color(0xFF526B68),
+                                ),
+                              ),
+
+                              const Text(
+                                'Terms & Conditions',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Color(0xFF142D2B),
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: Color(0xFFD6A85F),
+                                ),
+                              ),
+
+                              const Text(
+                                ' and ',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Color(0xFF526B68),
+                                ),
+                              ),
+
+                              const Text(
+                                'Privacy Policy',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Color(0xFF142D2B),
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: Color(0xFFD6A85F),
+                                ),
+                              ),
+
+                              const Text(
+                                '.',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Color(0xFF526B68),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 22),
+
+                  // Create Creator Account Button
+                  SizedBox(
+                    width: double.infinity,
+                    height: 65,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        if (formKey.currentState!.validate()) {
+                          if (!agreeTerms) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Please agree to Terms and Conditions',
+                                ),
+                              ),
+                            );
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text(
+                                  'Creator registration form is valid',
+                                ),
+                              ),
+                            );
+                          }
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF142D2B),
+                        foregroundColor: const Color(0xFFF5F0E6),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(40),
+                        ),
+                      ),
+                      child: const Text(
+                        'Create Creator Account',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 30),
+
+                  // Login Navigation
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Text(
+                        'Already have an account? ',
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Color(0xFF526B68),
+                        ),
+                      ),
+
+                      TextButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const CreatorLoginPage(),
+                            ),
+                          );
+                        },
+                        child: const Text(
+                          'Log In',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF142D2B),
+                            decoration: TextDecoration.underline,
+                            decorationColor: Color(0xFFD6A85F),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
