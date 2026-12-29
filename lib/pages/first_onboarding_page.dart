@@ -27,6 +27,7 @@ class FirstOnboardingPage extends StatelessWidget {
                   Text(
                     "CollabNepal",
                     style: TextStyle(
+                      fontFamily: 'Poppins',
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFF142D2B),
@@ -44,7 +45,11 @@ class FirstOnboardingPage extends StatelessWidget {
                     },
                     child: Text(
                       "Skip",
-                      style: TextStyle(fontSize: 15, color: Color(0xFF526B68)),
+                      style: TextStyle(
+                        fontFamily: 'Poppins',
+                        fontSize: 15,
+                        color: Color(0xFF526B68),
+                      ),
                     ),
                   ),
                 ],
@@ -52,58 +57,69 @@ class FirstOnboardingPage extends StatelessWidget {
 
               // Main content
               Expanded(
-                child: Center(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        // Illustration
-                        Container(
-                          width: double.infinity,
-                          height: 320,
-                          decoration: BoxDecoration(
-                            color: Color(0xFFF1EBD9),
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          child: Padding(
-                            padding: EdgeInsets.all(12),
-                            child: Image.asset(
-                              'assets/images/onboarding_creators.png',
-                              fit: BoxFit.contain,
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final illustrationHeight = (constraints.maxHeight * 0.43)
+                        .clamp(145.0, 320.0)
+                        .toDouble();
+
+                    return Center(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            // Illustration
+                            Container(
+                              width: double.infinity,
+                              height: illustrationHeight,
+                              decoration: BoxDecoration(
+                                color: Color(0xFFF1EBD9),
+                                borderRadius: BorderRadius.circular(30),
+                              ),
+                              child: Padding(
+                                padding: EdgeInsets.all(12),
+                                child: Image.asset(
+                                  'assets/images/onboarding_creators.png',
+                                  fit: BoxFit.contain,
+                                ),
+                              ),
                             ),
-                          ),
+
+                            SizedBox(height: 28),
+
+                            // Heading
+                            Text(
+                              "Find the Right\nLocal Creators",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontFamily: 'Poppins',
+                                fontSize: 32,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF142D2B),
+                              ),
+                            ),
+
+                            SizedBox(height: 14),
+
+                            // Description
+                            Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 8),
+                              child: Text(
+                                "Discover talented creators across Nepal who match your brand and marketing goals.",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontFamily: 'Poppins',
+                                  fontSize: 16,
+                                  color: Color(0xFF526B68),
+                                  height: 1.5,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-
-                        SizedBox(height: 36),
-
-                        // Heading
-                        Text(
-                          "Find the Right\nLocal Creators",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 32,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: 'Georgia',
-                            color: Color(0xFF142D2B),
-                          ),
-                        ),
-
-                        SizedBox(height: 18),
-
-                        // Description
-                        Text(
-                          "Discover talented creators across Nepal who\n"
-                          "match your brand and marketing goals.",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 16,
-                            color: Color(0xFF526B68),
-                            height: 1.5,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                      ),
+                    );
+                  },
                 ),
               ),
 
@@ -155,6 +171,7 @@ class FirstOnboardingPage extends StatelessWidget {
                       Text(
                         "Next",
                         style: TextStyle(
+                          fontFamily: 'Poppins',
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),

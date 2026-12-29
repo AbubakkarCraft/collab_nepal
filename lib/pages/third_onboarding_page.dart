@@ -13,327 +13,274 @@ class ThirdOnboardingPage extends StatefulWidget {
 class _ThirdOnboardingPageState extends State<ThirdOnboardingPage> {
   String selectedRole = 'Brand';
 
+  static const Color darkGreen = Color(0xFF142D2B);
+  static const Color gold = Color(0xFFD6A85F);
+  static const Color cream = Color(0xFFF5F0E6);
+  static const Color mutedTeal = Color(0xFF526B68);
+  static const Color sage = Color(0xFFC9D0C2);
+
   @override
   Widget build(BuildContext context) {
+    final imageSize = MediaQuery.sizeOf(context).width < 380 ? 78.0 : 100.0;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F0E6),
+      backgroundColor: cream,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            children: [
-              // Header
-              Row(
-                children: [
-                  Image.asset(
-                    'assets/images/cn_logo.png',
-                    width: 60,
-                    height: 60,
-                  ),
-                  const SizedBox(width: 15),
-                  const Text(
-                    'CollabNepal',
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF142D2B),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: IntrinsicHeight(
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      children: [
+                        _buildHeader(),
+                        const SizedBox(height: 20),
+                        const Text(
+                          'How will you\nuse CollabNepal?',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'Poppins',
+                            fontSize: 32,
+                            fontWeight: FontWeight.bold,
+                            color: darkGreen,
+                            height: 1.2,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Choose your role to get started.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: 'Poppins',
+                            fontSize: 16,
+                            color: mutedTeal,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        _buildRoleCard(
+                          role: 'Brand',
+                          imagePath: 'assets/images/brand_image.png',
+                          description:
+                              'I represent a small business. Post campaigns and find local creators.',
+                          imageSize: imageSize,
+                        ),
+                        const SizedBox(height: 14),
+                        _buildRoleCard(
+                          role: 'Creator',
+                          imagePath: 'assets/images/creator_image.png',
+                          description:
+                              'I create social media content. Discover campaigns and work with brands.',
+                          imageSize: imageSize,
+                        ),
+                        const Spacer(),
+                        const SizedBox(height: 22),
+                        _buildPageIndicators(),
+                        const SizedBox(height: 20),
+                        _buildNavigationButtons(),
+                      ],
                     ),
                   ),
-                ],
-              ),
-
-              const SizedBox(height: 25),
-
-              // Heading
-              const Text(
-                'How will you\nuse CollabNepal?',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 36,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF142D2B),
-                  height: 1.2,
                 ),
               ),
-
-              const SizedBox(height: 20),
-
-              const Text(
-                'Choose your role to get started.',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 18, color: Color(0xFF526B68)),
-              ),
-
-              const SizedBox(height: 35),
-
-              // Role Cards
-              Expanded(
-                child: Column(
-                  children: [
-                    // Brand Card
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            selectedRole = 'Brand';
-                          });
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFFFBFC),
-                            borderRadius: BorderRadius.circular(35),
-                            border: Border.all(
-                              color: selectedRole == 'Brand'
-                                  ? const Color(0xFF142D2B)
-                                  : Colors.grey.shade400,
-                              width: selectedRole == 'Brand' ? 3 : 2,
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              Image.asset(
-                                'assets/images/brand_image.png',
-                                width: 110,
-                                height: 110,
-                                fit: BoxFit.contain,
-                              ),
-
-                              const SizedBox(width: 15),
-
-                              Expanded(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        const Expanded(
-                                          child: Text(
-                                            'Continue as a Brand',
-                                            style: TextStyle(
-                                              fontSize: 18,
-                                              fontWeight: FontWeight.bold,
-                                              color: Color(0xFF142D2B),
-                                            ),
-                                          ),
-                                        ),
-
-                                        Icon(
-                                          selectedRole == 'Brand'
-                                              ? Icons.check_circle
-                                              : Icons.radio_button_unchecked,
-                                          color: selectedRole == 'Brand'
-                                              ? const Color(0xFFD6A85F)
-                                              : Colors.grey,
-                                          size: 32,
-                                        ),
-                                      ],
-                                    ),
-
-                                    const SizedBox(height: 8),
-
-                                    const Text(
-                                      'I represent a small business. Post campaigns and find local creators.',
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        height: 1.4,
-                                        color: Color(0xFF526B68),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 18),
-
-                    // Creator Card
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            selectedRole = 'Creator';
-                          });
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFFFBFC),
-                            borderRadius: BorderRadius.circular(35),
-                            border: Border.all(
-                              color: selectedRole == 'Creator'
-                                  ? const Color(0xFF142D2B)
-                                  : Colors.grey.shade400,
-                              width: selectedRole == 'Creator' ? 3 : 2,
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              Image.asset(
-                                'assets/images/creator_image.png',
-                                width: 110,
-                                height: 110,
-                                fit: BoxFit.contain,
-                              ),
-
-                              const SizedBox(width: 15),
-
-                              Expanded(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        const Expanded(
-                                          child: Text(
-                                            'Continue as a Creator',
-                                            style: TextStyle(
-                                              fontSize: 18,
-                                              fontWeight: FontWeight.bold,
-                                              color: Color(0xFF142D2B),
-                                            ),
-                                          ),
-                                        ),
-
-                                        Icon(
-                                          selectedRole == 'Creator'
-                                              ? Icons.check_circle
-                                              : Icons.radio_button_unchecked,
-                                          color: selectedRole == 'Creator'
-                                              ? const Color(0xFFD6A85F)
-                                              : Colors.grey,
-                                          size: 32,
-                                        ),
-                                      ],
-                                    ),
-
-                                    const SizedBox(height: 8),
-
-                                    const Text(
-                                      'I create social media content. Discover campaigns and work with brands.',
-                                      style: TextStyle(
-                                        fontSize: 14,
-                                        height: 1.4,
-                                        color: Color(0xFF526B68),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 18),
-
-              // Page Indicators
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 14,
-                    height: 14,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFA9B8A7),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-
-                  const SizedBox(width: 14),
-
-                  Container(
-                    width: 14,
-                    height: 14,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFA9B8A7),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-
-                  const SizedBox(width: 14),
-
-                  Container(
-                    width: 48,
-                    height: 14,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFD6A85F),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 35),
-
-              // Navigation Buttons
-              Row(
-                children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFF142D2B),
-                        side: const BorderSide(
-                          color: Color(0xFF142D2B),
-                          width: 2,
-                        ),
-                        padding: const EdgeInsets.symmetric(vertical: 20),
-                      ),
-                      child: const Text('Back', style: TextStyle(fontSize: 20)),
-                    ),
-                  ),
-
-                  const SizedBox(width: 25),
-
-                  Expanded(
-                    child: ElevatedButton(
-                      onPressed: () {
-                        if (selectedRole == 'Brand') {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const BrandLoginPage(),
-                            ),
-                          );
-                        } else {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const CreatorLoginPage(),
-                            ),
-                          );
-                        }
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF142D2B),
-                        foregroundColor: const Color(0xFFF5F0E6),
-                        padding: const EdgeInsets.symmetric(vertical: 20),
-                      ),
-                      child: const Text(
-                        'Get Started',
-                        style: TextStyle(fontSize: 20),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
+            );
+          },
         ),
       ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Row(
+      children: [
+        Image.asset('assets/images/cn_logo.png', width: 34, height: 34),
+        const SizedBox(width: 10),
+        const Text(
+          'CollabNepal',
+          style: TextStyle(
+            fontFamily: 'Poppins',
+            fontSize: 16,
+            fontWeight: FontWeight.bold,
+            color: darkGreen,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildRoleCard({
+    required String role,
+    required String imagePath,
+    required String description,
+    required double imageSize,
+  }) {
+    final isSelected = selectedRole == role;
+
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          selectedRole = role;
+        });
+      },
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFFBFC),
+          borderRadius: BorderRadius.circular(26),
+          border: Border.all(
+            color: isSelected ? darkGreen : sage,
+            width: isSelected ? 2.5 : 1.5,
+          ),
+        ),
+        child: Row(
+          children: [
+            Image.asset(
+              imagePath,
+              width: imageSize,
+              height: imageSize,
+              fit: BoxFit.contain,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Continue as a $role',
+                          style: const TextStyle(
+                            fontFamily: 'Poppins',
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: darkGreen,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Icon(
+                        isSelected
+                            ? Icons.check_circle
+                            : Icons.radio_button_unchecked,
+                        color: isSelected ? gold : sage,
+                        size: 28,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    description,
+                    style: const TextStyle(
+                      fontFamily: 'Poppins',
+                      fontSize: 12,
+                      height: 1.4,
+                      color: mutedTeal,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPageIndicators() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const CircleAvatar(radius: 4.5, backgroundColor: sage),
+        const SizedBox(width: 8),
+        const CircleAvatar(radius: 4.5, backgroundColor: sage),
+        const SizedBox(width: 8),
+        Container(
+          width: 28,
+          height: 9,
+          decoration: BoxDecoration(
+            color: gold,
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildNavigationButtons() {
+    return Row(
+      children: [
+        Expanded(
+          child: SizedBox(
+            height: 58,
+            child: OutlinedButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              style: OutlinedButton.styleFrom(
+                foregroundColor: darkGreen,
+                side: const BorderSide(color: darkGreen, width: 1.5),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(30),
+                ),
+              ),
+              child: const Text(
+                'Back',
+                style: TextStyle(
+                  fontFamily: 'Poppins',
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: SizedBox(
+            height: 58,
+            child: ElevatedButton(
+              onPressed: () {
+                if (selectedRole == 'Brand') {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const BrandLoginPage(),
+                    ),
+                  );
+                } else {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const CreatorLoginPage(),
+                    ),
+                  );
+                }
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: darkGreen,
+                foregroundColor: cream,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(30),
+                ),
+              ),
+              child: const Text(
+                'Get Started',
+                style: TextStyle(
+                  fontFamily: 'Poppins',
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

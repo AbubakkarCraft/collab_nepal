@@ -19,14 +19,15 @@ class SecondOnboardingPage extends StatelessWidget {
                 children: [
                   Image.asset(
                     'assets/images/cn_logo.png',
-                    width: 48,
-                    height: 48,
+                    width: 34,
+                    height: 34,
                   ),
-                  SizedBox(width: 12),
+                  SizedBox(width: 10),
                   Text(
                     "CollabNepal",
                     style: TextStyle(
-                      fontSize: 21,
+                      fontFamily: 'Poppins',
+                      fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFF142D2B),
                     ),
@@ -44,7 +45,11 @@ class SecondOnboardingPage extends StatelessWidget {
 
                     child: Text(
                       "Skip",
-                      style: TextStyle(fontSize: 17, color: Color(0xFF526B68)),
+                      style: TextStyle(
+                        fontFamily: 'Poppins',
+                        fontSize: 15,
+                        color: Color(0xFF526B68),
+                      ),
                     ),
                   ),
                 ],
@@ -52,58 +57,69 @@ class SecondOnboardingPage extends StatelessWidget {
 
               // Main content
               Expanded(
-                child: Center(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        // Illustration
-                        Container(
-                          width: double.infinity,
-                          height: 320,
-                          decoration: BoxDecoration(
-                            color: Color(0xFFF1EBD9),
-                            borderRadius: BorderRadius.circular(30),
-                          ),
-                          child: Padding(
-                            padding: EdgeInsets.all(15),
-                            child: Image.asset(
-                              'assets/images/onboarding_campaign.png',
-                              fit: BoxFit.contain,
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final illustrationHeight = (constraints.maxHeight * 0.43)
+                        .clamp(145.0, 320.0)
+                        .toDouble();
+
+                    return Center(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            // Illustration
+                            Container(
+                              width: double.infinity,
+                              height: illustrationHeight,
+                              decoration: BoxDecoration(
+                                color: Color(0xFFF1EBD9),
+                                borderRadius: BorderRadius.circular(30),
+                              ),
+                              child: Padding(
+                                padding: EdgeInsets.all(15),
+                                child: Image.asset(
+                                  'assets/images/onboarding_campaign.png',
+                                  fit: BoxFit.contain,
+                                ),
+                              ),
                             ),
-                          ),
+
+                            SizedBox(height: 28),
+
+                            // Heading
+                            Text(
+                              "Turn Your Ideas\nInto Campaigns",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontFamily: 'Poppins',
+                                fontSize: 32,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFF142D2B),
+                              ),
+                            ),
+
+                            SizedBox(height: 14),
+
+                            // Description
+                            Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 8),
+                              child: Text(
+                                "Create campaigns, set your budget, and connect with creators who fit your vision.",
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontFamily: 'Poppins',
+                                  fontSize: 17,
+                                  color: Color(0xFF526B68),
+                                  height: 1.5,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-
-                        SizedBox(height: 36),
-
-                        // Heading
-                        Text(
-                          "Turn Your Ideas\nInto Campaigns",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 32,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: 'Georgia',
-                            color: Color(0xFF142D2B),
-                          ),
-                        ),
-
-                        SizedBox(height: 20),
-
-                        // Description
-                        Text(
-                          "Create campaigns, set your budget, and\n"
-                          "connect with creators who fit your vision.",
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 17,
-                            color: Color(0xFF526B68),
-                            height: 1.5,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                      ),
+                    );
+                  },
                 ),
               ),
 
@@ -151,6 +167,7 @@ class SecondOnboardingPage extends StatelessWidget {
                         child: Text(
                           "Back",
                           style: TextStyle(
+                            fontFamily: 'Poppins',
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
@@ -187,6 +204,7 @@ class SecondOnboardingPage extends StatelessWidget {
                             Text(
                               "Next",
                               style: TextStyle(
+                                fontFamily: 'Poppins',
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
                               ),

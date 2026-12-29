@@ -48,16 +48,33 @@ class _SplashPageState extends State<SplashPage> {
                     const Text(
                       "CollabNepal",
                       style: TextStyle(
+                        fontFamily: 'Poppins',
                         fontSize: 38,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF142D2B),
                       ),
                     ),
+                    const SizedBox(height: 10),
+                    Container(
+                      width: 42,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFD6A85F),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
                     const SizedBox(height: 12),
-                    const Text(
-                      "Connecting Brands with Local Creators.",
-                      style: TextStyle(fontSize: 16, color: Color(0xFF526B68)),
-                      textAlign: TextAlign.center,
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 24),
+                      child: Text(
+                        "Connecting Brands with Local Creators.",
+                        style: TextStyle(
+                          fontFamily: 'Poppins',
+                          fontSize: 16,
+                          color: Color(0xFF526B68),
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
                     ),
                   ],
                 ),
@@ -67,7 +84,11 @@ class _SplashPageState extends State<SplashPage> {
               padding: EdgeInsets.only(bottom: 20),
               child: Text(
                 "Made for local connections in Nepal",
-                style: TextStyle(fontSize: 15, color: Color(0xFF526B68)),
+                style: TextStyle(
+                  fontFamily: 'Poppins',
+                  fontSize: 15,
+                  color: Color(0xFF526B68),
+                ),
               ),
             ),
           ],
