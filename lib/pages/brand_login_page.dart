@@ -41,7 +41,6 @@ class _BrandLoginPageState extends State<BrandLoginPage> {
                 children: [
                   // Header
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       IconButton(
                         onPressed: () {
@@ -54,12 +53,17 @@ class _BrandLoginPageState extends State<BrandLoginPage> {
                         ),
                       ),
 
-                      const Text(
-                        'Brand Login',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF142D2B),
+                      Expanded(
+                        child: Center(
+                          child: Text(
+                            'Brand Login',
+                            style: const TextStyle(
+                              fontFamily: 'Poppins',
+                              fontSize: 20,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF142D2B),
+                            ),
+                          ),
                         ),
                       ),
 
@@ -71,7 +75,7 @@ class _BrandLoginPageState extends State<BrandLoginPage> {
                     ],
                   ),
 
-                  const SizedBox(height: 65),
+                  const SizedBox(height: 42),
 
                   // Welcome Heading
                   Container(
@@ -94,10 +98,10 @@ class _BrandLoginPageState extends State<BrandLoginPage> {
                     child: Text(
                       'Welcome Back, Brand!',
                       style: TextStyle(
+                        fontFamily: 'Poppins',
                         fontSize: 29,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF142D2B),
-                        fontFamily: 'Georgia',
                       ),
                     ),
                   ),
@@ -107,6 +111,7 @@ class _BrandLoginPageState extends State<BrandLoginPage> {
                   const Text(
                     'Sign in to manage your campaigns and connect with local creators.',
                     style: TextStyle(
+                      fontFamily: 'Poppins',
                       fontSize: 17,
                       height: 1.6,
                       color: Color(0xFF526B68),
@@ -120,7 +125,11 @@ class _BrandLoginPageState extends State<BrandLoginPage> {
                     alignment: Alignment.centerLeft,
                     child: Text(
                       'Email Address',
-                      style: TextStyle(fontSize: 16, color: Color(0xFF142D2B)),
+                      style: TextStyle(
+                        fontFamily: 'Poppins',
+                        fontSize: 16,
+                        color: Color(0xFF142D2B),
+                      ),
                     ),
                   ),
 
@@ -130,9 +139,14 @@ class _BrandLoginPageState extends State<BrandLoginPage> {
                   TextFormField(
                     controller: emailController,
                     keyboardType: TextInputType.emailAddress,
+                    style: const TextStyle(fontFamily: 'Poppins'),
                     decoration: InputDecoration(
                       hintText: 'hello@yourbrand.com',
-                      hintStyle: const TextStyle(color: Color(0xFF526B68)),
+                      hintStyle: const TextStyle(
+                        fontFamily: 'Poppins',
+                        color: Color(0xFF526B68),
+                      ),
+                      errorStyle: const TextStyle(fontFamily: 'Poppins'),
                       filled: true,
                       fillColor: const Color(0xFFFFFBFC),
                       contentPadding: const EdgeInsets.symmetric(
@@ -175,7 +189,11 @@ class _BrandLoginPageState extends State<BrandLoginPage> {
                     alignment: Alignment.centerLeft,
                     child: Text(
                       'Password',
-                      style: TextStyle(fontSize: 16, color: Color(0xFF142D2B)),
+                      style: TextStyle(
+                        fontFamily: 'Poppins',
+                        fontSize: 16,
+                        color: Color(0xFF142D2B),
+                      ),
                     ),
                   ),
 
@@ -185,9 +203,14 @@ class _BrandLoginPageState extends State<BrandLoginPage> {
                   TextFormField(
                     controller: passwordController,
                     obscureText: hidePassword,
+                    style: const TextStyle(fontFamily: 'Poppins'),
                     decoration: InputDecoration(
                       hintText: 'Enter your password',
-                      hintStyle: const TextStyle(color: Color(0xFF526B68)),
+                      hintStyle: const TextStyle(
+                        fontFamily: 'Poppins',
+                        color: Color(0xFF526B68),
+                      ),
+                      errorStyle: const TextStyle(fontFamily: 'Poppins'),
                       filled: true,
                       fillColor: const Color(0xFFFFFBFC),
                       contentPadding: const EdgeInsets.symmetric(
@@ -243,13 +266,17 @@ class _BrandLoginPageState extends State<BrandLoginPage> {
                       onPressed: () {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                            content: Text('Forgot Password selected'),
+                            content: Text(
+                              'Forgot Password selected',
+                              style: TextStyle(fontFamily: 'Poppins'),
+                            ),
                           ),
                         );
                       },
                       child: const Text(
                         'Forgot Password?',
                         style: TextStyle(
+                          fontFamily: 'Poppins',
                           fontSize: 16,
                           color: Color(0xFF526B68),
                           decoration: TextDecoration.underline,
@@ -286,6 +313,7 @@ class _BrandLoginPageState extends State<BrandLoginPage> {
                       child: const Text(
                         'Log In',
                         style: TextStyle(
+                          fontFamily: 'Poppins',
                           fontSize: 19,
                           fontWeight: FontWeight.w600,
                         ),
@@ -296,12 +324,14 @@ class _BrandLoginPageState extends State<BrandLoginPage> {
                   const SizedBox(height: 15),
 
                   // Signup Navigation
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       const Text(
                         'New to CollabNepal? ',
                         style: TextStyle(
+                          fontFamily: 'Poppins',
                           fontSize: 16,
                           color: Color(0xFF526B68),
                         ),
@@ -319,6 +349,7 @@ class _BrandLoginPageState extends State<BrandLoginPage> {
                         child: const Text(
                           'Create a Brand Account',
                           style: TextStyle(
+                            fontFamily: 'Poppins',
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: Color(0xFF142D2B),
@@ -336,7 +367,11 @@ class _BrandLoginPageState extends State<BrandLoginPage> {
                   const Text(
                     'For small businesses and local brands.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 16, color: Color(0xFF526B68)),
+                    style: TextStyle(
+                      fontFamily: 'Poppins',
+                      fontSize: 16,
+                      color: Color(0xFF526B68),
+                    ),
                   ),
 
                   const SizedBox(height: 10),
