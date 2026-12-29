@@ -41,7 +41,6 @@ class _CreatorLoginPageState extends State<CreatorLoginPage> {
                 children: [
                   // Header
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       IconButton(
                         onPressed: () {
@@ -54,12 +53,17 @@ class _CreatorLoginPageState extends State<CreatorLoginPage> {
                         ),
                       ),
 
-                      const Text(
-                        'Creator Login',
-                        style: TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF142D2B),
+                      Expanded(
+                        child: Center(
+                          child: Text(
+                            'Creator Login',
+                            style: const TextStyle(
+                              fontFamily: 'Poppins',
+                              fontSize: 20,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF142D2B),
+                            ),
+                          ),
                         ),
                       ),
 
@@ -71,7 +75,7 @@ class _CreatorLoginPageState extends State<CreatorLoginPage> {
                     ],
                   ),
 
-                  const SizedBox(height: 65),
+                  const SizedBox(height: 42),
 
                   // Gold Line
                   Container(
@@ -87,7 +91,7 @@ class _CreatorLoginPageState extends State<CreatorLoginPage> {
                     ),
                   ),
 
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 10),
 
                   // Welcome Heading
                   const Align(
@@ -95,10 +99,10 @@ class _CreatorLoginPageState extends State<CreatorLoginPage> {
                     child: Text(
                       'Welcome Back, Creator!',
                       style: TextStyle(
+                        fontFamily: 'Poppins',
                         fontSize: 29,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF142D2B),
-                        fontFamily: 'Georgia',
                       ),
                     ),
                   ),
@@ -108,20 +112,25 @@ class _CreatorLoginPageState extends State<CreatorLoginPage> {
                   const Text(
                     'Log in to discover campaigns and collaborate with brands across Nepal.',
                     style: TextStyle(
+                      fontFamily: 'Poppins',
                       fontSize: 17,
                       height: 1.6,
                       color: Color(0xFF526B68),
                     ),
                   ),
 
-                  const SizedBox(height: 42),
+                  const SizedBox(height: 25),
 
                   // Email Label
                   const Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
                       'Email Address',
-                      style: TextStyle(fontSize: 16, color: Color(0xFF142D2B)),
+                      style: TextStyle(
+                        fontFamily: 'Poppins',
+                        fontSize: 16,
+                        color: Color(0xFF142D2B),
+                      ),
                     ),
                   ),
 
@@ -131,9 +140,14 @@ class _CreatorLoginPageState extends State<CreatorLoginPage> {
                   TextFormField(
                     controller: emailController,
                     keyboardType: TextInputType.emailAddress,
+                    style: const TextStyle(fontFamily: 'Poppins'),
                     decoration: InputDecoration(
                       hintText: 'hello@yourname.com',
-                      hintStyle: const TextStyle(color: Color(0xFF526B68)),
+                      hintStyle: const TextStyle(
+                        fontFamily: 'Poppins',
+                        color: Color(0xFF526B68),
+                      ),
+                      errorStyle: const TextStyle(fontFamily: 'Poppins'),
                       filled: true,
                       fillColor: const Color(0xFFFFFBFC),
                       contentPadding: const EdgeInsets.symmetric(
@@ -176,7 +190,11 @@ class _CreatorLoginPageState extends State<CreatorLoginPage> {
                     alignment: Alignment.centerLeft,
                     child: Text(
                       'Password',
-                      style: TextStyle(fontSize: 16, color: Color(0xFF142D2B)),
+                      style: TextStyle(
+                        fontFamily: 'Poppins',
+                        fontSize: 16,
+                        color: Color(0xFF142D2B),
+                      ),
                     ),
                   ),
 
@@ -186,9 +204,14 @@ class _CreatorLoginPageState extends State<CreatorLoginPage> {
                   TextFormField(
                     controller: passwordController,
                     obscureText: hidePassword,
+                    style: const TextStyle(fontFamily: 'Poppins'),
                     decoration: InputDecoration(
                       hintText: 'Enter your password',
-                      hintStyle: const TextStyle(color: Color(0xFF526B68)),
+                      hintStyle: const TextStyle(
+                        fontFamily: 'Poppins',
+                        color: Color(0xFF526B68),
+                      ),
+                      errorStyle: const TextStyle(fontFamily: 'Poppins'),
                       filled: true,
                       fillColor: const Color(0xFFFFFBFC),
                       contentPadding: const EdgeInsets.symmetric(
@@ -244,13 +267,17 @@ class _CreatorLoginPageState extends State<CreatorLoginPage> {
                       onPressed: () {
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
-                            content: Text('Forgot Password selected'),
+                            content: Text(
+                              'Forgot Password selected',
+                              style: TextStyle(fontFamily: 'Poppins'),
+                            ),
                           ),
                         );
                       },
                       child: const Text(
                         'Forgot Password?',
                         style: TextStyle(
+                          fontFamily: 'Poppins',
                           fontSize: 16,
                           color: Color(0xFF526B68),
                           decoration: TextDecoration.underline,
@@ -287,6 +314,7 @@ class _CreatorLoginPageState extends State<CreatorLoginPage> {
                       child: const Text(
                         'Log In',
                         style: TextStyle(
+                          fontFamily: 'Poppins',
                           fontSize: 19,
                           fontWeight: FontWeight.w600,
                         ),
@@ -297,13 +325,15 @@ class _CreatorLoginPageState extends State<CreatorLoginPage> {
                   const SizedBox(height: 25),
 
                   // Signup Navigation
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       const Text(
                         'New to CollabNepal? ',
                         style: TextStyle(
-                          fontSize: 15,
+                          fontFamily: 'Poppins',
+                          fontSize: 16,
                           color: Color(0xFF526B68),
                         ),
                       ),
@@ -320,7 +350,8 @@ class _CreatorLoginPageState extends State<CreatorLoginPage> {
                         child: const Text(
                           'Create a Creator Account',
                           style: TextStyle(
-                            fontSize: 15,
+                            fontFamily: 'Poppins',
+                            fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: Color(0xFF142D2B),
                             decoration: TextDecoration.underline,
@@ -337,7 +368,11 @@ class _CreatorLoginPageState extends State<CreatorLoginPage> {
                   const Text(
                     "For Nepal's creative community.",
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 16, color: Color(0xFF526B68)),
+                    style: TextStyle(
+                      fontFamily: 'Poppins',
+                      fontSize: 16,
+                      color: Color(0xFF526B68),
+                    ),
                   ),
 
                   const SizedBox(height: 10),
