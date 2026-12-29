@@ -5,16 +5,16 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:collab_nepal/app.dart';
+import 'package:collab_nepal/pages/splash_page.dart';
 
 void main() {
   testWidgets('Skip opens the role selection screen', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const MyApp());
+    await _openFirstOnboarding(tester);
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
 
@@ -26,7 +26,7 @@ void main() {
   testWidgets('Onboarding flow opens the role selection screen', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const MyApp());
+    await _openFirstOnboarding(tester);
     expect(find.text('CollabNepal'), findsOneWidget);
     expect(find.text('Find the Right\nLocal Creators'), findsOneWidget);
 
@@ -51,4 +51,12 @@ void main() {
     expect(find.text('Continue as a Brand'), findsOneWidget);
     expect(find.text('Continue as a Creator'), findsOneWidget);
   });
+}
+
+Future<void> _openFirstOnboarding(WidgetTester tester) async {
+  await tester.pumpWidget(
+    const MaterialApp(debugShowCheckedModeBanner: false, home: SplashPage()),
+  );
+  await tester.pump(const Duration(seconds: 2));
+  await tester.pumpAndSettle();
 }
