@@ -614,24 +614,12 @@ class _BrandSignupPageState extends State<BrandSignupPage> {
                                 'Please agree to Terms and Conditions',
                               );
                             } else {
-<<<<<<< Updated upstream
                               MySnackBar.showSuccess(
                                 context,
-                                'Brand registration form is valid',
-=======
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(
-                                    'Registration successful! Welcome, '
-                                    '${firstNameController.text.trim()} '
-                                    '${lastNameController.text.trim()}. '
-                                    'Gender: $selectedGender.',
-                                    style: const TextStyle(
-                                      fontFamily: 'Poppins',
-                                    ),
-                                  ),
-                                ),
->>>>>>> Stashed changes
+                                'Registration successful! Welcome, '
+                                '${firstNameController.text.trim()} '
+                                '${lastNameController.text.trim()}. '
+                                'Gender: $selectedGender.',
                               );
                             }
                           }
