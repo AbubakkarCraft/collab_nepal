@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:collab_nepal/utils/my_snackbar.dart';
 
 import 'creator_login_page.dart';
 
@@ -733,22 +734,14 @@ class _CreatorSignupPageState extends State<CreatorSignupPage> {
                         onPressed: () {
                           if (formKey.currentState!.validate()) {
                             if (!agreeTerms) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'Please agree to Terms and Conditions',
-                                    style: TextStyle(fontFamily: 'Poppins'),
-                                  ),
-                                ),
+                              MySnackBar.showError(
+                                context,
+                                'Please agree to Terms and Conditions',
                               );
                             } else {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'Creator registration form is valid',
-                                    style: TextStyle(fontFamily: 'Poppins'),
-                                  ),
-                                ),
+                              MySnackBar.showSuccess(
+                                context,
+                                'Creator registration form is valid',
                               );
                             }
                           }

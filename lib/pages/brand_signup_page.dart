@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:collab_nepal/utils/my_snackbar.dart';
 
 import 'brand_login_page.dart';
 
@@ -589,22 +590,14 @@ class _BrandSignupPageState extends State<BrandSignupPage> {
                         onPressed: () {
                           if (formKey.currentState!.validate()) {
                             if (!agreeTerms) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'Please agree to Terms and Conditions',
-                                    style: TextStyle(fontFamily: 'Poppins'),
-                                  ),
-                                ),
+                              MySnackBar.showError(
+                                context,
+                                'Please agree to Terms and Conditions',
                               );
                             } else {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'Brand registration form is valid',
-                                    style: TextStyle(fontFamily: 'Poppins'),
-                                  ),
-                                ),
+                              MySnackBar.showSuccess(
+                                context,
+                                'Brand registration form is valid',
                               );
                             }
                           }

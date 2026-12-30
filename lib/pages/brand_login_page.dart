@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:collab_nepal/utils/my_snackbar.dart';
 
 import 'brand_signup_page.dart';
 import 'brand_dashboard_page.dart';
@@ -264,13 +265,9 @@ class _BrandLoginPageState extends State<BrandLoginPage> {
                     alignment: Alignment.centerRight,
                     child: TextButton(
                       onPressed: () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              'Forgot Password selected',
-                              style: TextStyle(fontFamily: 'Poppins'),
-                            ),
-                          ),
+                        MySnackBar.showInfo(
+                          context,
+                          'Forgot Password selected',
                         );
                       },
                       child: const Text(
@@ -294,14 +291,20 @@ class _BrandLoginPageState extends State<BrandLoginPage> {
                     height: 58,
                     child: ElevatedButton(
                       onPressed: () {
-                        // if (formKey.currentState!.validate()) {
+                        if (!formKey.currentState!.validate()) {
+                          MySnackBar.showError(
+                            context,
+                            'Please check your email and password.',
+                          );
+                          return;
+                        }
+
                         Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
                             builder: (context) => const BrandDashboardPage(),
                           ),
                         );
-                        //}
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF142D2B),
