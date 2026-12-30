@@ -13,6 +13,8 @@ class BrandSignupPage extends StatefulWidget {
 class _BrandSignupPageState extends State<BrandSignupPage> {
   final formKey = GlobalKey<FormState>();
 
+  final firstNameController = TextEditingController();
+  final lastNameController = TextEditingController();
   final brandController = TextEditingController();
   final ownerController = TextEditingController();
   final emailController = TextEditingController();
@@ -23,9 +25,12 @@ class _BrandSignupPageState extends State<BrandSignupPage> {
   bool hidePassword = true;
   bool hideConfirmPassword = true;
   bool agreeTerms = false;
+  String? selectedGender;
 
   @override
   void dispose() {
+    firstNameController.dispose();
+    lastNameController.dispose();
     brandController.dispose();
     ownerController.dispose();
     emailController.dispose();
@@ -125,6 +130,20 @@ class _BrandSignupPageState extends State<BrandSignupPage> {
                     ),
 
                     const SizedBox(height: 30),
+
+                    // First Name
+                    const Text('First Name', style: TextStyle(fontSize: 16, color: Color(0xFF142D2B))),
+                    const SizedBox(height: 8),
+                    _nameField(firstNameController, 'Enter your first name', 'Please enter your first name'),
+                    const SizedBox(height: 18),
+                    const Text('Last Name', style: TextStyle(fontSize: 16, color: Color(0xFF142D2B))),
+                    const SizedBox(height: 8),
+                    _nameField(lastNameController, 'Enter your last name', 'Please enter your last name'),
+                    const SizedBox(height: 18),
+                    const Text('Gender', style: TextStyle(fontSize: 16, color: Color(0xFF142D2B))),
+                    const SizedBox(height: 8),
+                    _genderField(),
+                    const SizedBox(height: 18),
 
                     // Brand Name
                     const Text(
@@ -595,9 +614,24 @@ class _BrandSignupPageState extends State<BrandSignupPage> {
                                 'Please agree to Terms and Conditions',
                               );
                             } else {
+<<<<<<< Updated upstream
                               MySnackBar.showSuccess(
                                 context,
                                 'Brand registration form is valid',
+=======
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'Registration successful! Welcome, '
+                                    '${firstNameController.text.trim()} '
+                                    '${lastNameController.text.trim()}. '
+                                    'Gender: $selectedGender.',
+                                    style: const TextStyle(
+                                      fontFamily: 'Poppins',
+                                    ),
+                                  ),
+                                ),
+>>>>>>> Stashed changes
                               );
                             }
                           }
@@ -666,6 +700,46 @@ class _BrandSignupPageState extends State<BrandSignupPage> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _nameField(TextEditingController controller, String hint, String error) {
+    return TextFormField(
+      controller: controller,
+      style: const TextStyle(fontFamily: 'Poppins'),
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: const TextStyle(fontFamily: 'Poppins', color: Color(0xFF526B68)),
+        errorStyle: const TextStyle(fontFamily: 'Poppins'),
+        filled: true,
+        fillColor: const Color(0xFFFFFBFC),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(22)),
+        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(22), borderSide: const BorderSide(color: Color(0xFFD0C9C0))),
+        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(22), borderSide: const BorderSide(color: Color(0xFF142D2B), width: 2)),
+      ),
+      validator: (value) => value == null || value.isEmpty ? error : null,
+    );
+  }
+
+  Widget _genderField() {
+    return DropdownButtonFormField<String>(
+      value: selectedGender,
+      style: const TextStyle(fontFamily: 'Poppins', color: Color(0xFF142D2B)),
+      decoration: InputDecoration(
+        hintText: 'Select your gender',
+        hintStyle: const TextStyle(fontFamily: 'Poppins', color: Color(0xFF526B68)),
+        errorStyle: const TextStyle(fontFamily: 'Poppins'),
+        filled: true,
+        fillColor: const Color(0xFFFFFBFC),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(22)),
+        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(22), borderSide: const BorderSide(color: Color(0xFFD0C9C0))),
+        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(22), borderSide: const BorderSide(color: Color(0xFF142D2B), width: 2)),
+      ),
+      items: const ['Male', 'Female', 'Other', 'Prefer not to say'].map((gender) => DropdownMenuItem(value: gender, child: Text(gender, style: TextStyle(fontFamily: 'Poppins')))).toList(),
+      onChanged: (value) => setState(() => selectedGender = value),
+      validator: (value) => value == null ? 'Please select your gender' : null,
     );
   }
 }
